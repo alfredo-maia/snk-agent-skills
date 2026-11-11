@@ -9,11 +9,14 @@ O **Antigravity** é a IDE de agentes do Google (baseada em VS Code, com os mode
 
 ## 2. Instalar as skills no projeto
 
-No terminal, dentro da pasta `snk-agent-skills`:
+No terminal, **na pasta do projeto**:
 
 ```powershell
-node scripts/install.mjs C:\caminho\do\meu-projeto antigravity
+cd C:\caminho\do\meu-projeto
+npx github:Social-Distribuidora/snk-agent-skills antigravity
 ```
+
+Ou, com o repositório clonado: `node scripts/install.mjs C:\caminho\do\meu-projeto antigravity` (ver [README](../../README.md#início-rápido)).
 
 Isso cria no projeto:
 

@@ -48,20 +48,35 @@ Por cima das skills existe o **`sankhya-agent`**, o agente guarda-chuva: toda ta
 
 ## Início rápido
 
-Pré-requisitos: **Git** e **Node.js 18+** (`node -v` para conferir).
+Pré-requisitos: **Git**, **Node.js 18+** (`node -v` para conferir) e **acesso à organização Social-Distribuidora no GitHub** (o repositório é privado).
+
+### Opção 1 — via `npx` (recomendado, sem clonar nada)
+
+Abra o terminal **na pasta do seu projeto Sankhya** e rode, escolhendo a(s) ferramenta(s) que você usa:
 
 ```powershell
-# 1. Clone este repositório (uma vez só)
-git clone https://github.com/Social-Distribuidora/snk-agent-skills.git
-cd snk-agent-skills
+cd C:\caminho\do\meu-projeto
 
-# 2. Instale no seu projeto Sankhya, escolhendo a(s) ferramenta(s) que você usa
-node scripts/install.mjs C:\caminho\do\meu-projeto cursor
-node scripts/install.mjs C:\caminho\do\meu-projeto codex intellij
-node scripts/install.mjs C:\caminho\do\meu-projeto all
+npx github:Social-Distribuidora/snk-agent-skills cursor
+npx github:Social-Distribuidora/snk-agent-skills codex intellij
+npx github:Social-Distribuidora/snk-agent-skills all
 ```
 
-Ferramentas aceitas: `claude`, `codex`, `antigravity`, `gemini`, `cursor`, `intellij`, `all`.
+Para instalar em outra pasta sem entrar nela: `npx github:Social-Distribuidora/snk-agent-skills C:\caminho\do\projeto cursor`.
+
+Para atualizar, basta rodar o mesmo comando de novo. Se o npx usar uma versão antiga em cache, force a mais recente com `npx --yes github:Social-Distribuidora/snk-agent-skills#main cursor`.
+
+> **Erro de permissão / "repository not found"?** O npx baixa o repositório com as suas credenciais do Git. Confira se você tem acesso à organização e se o Git está autenticado no GitHub (`gh auth login` ou um `git clone` do repositório funcionando). Se a sua máquina usa só HTTPS, use: `npx git+https://github.com/Social-Distribuidora/snk-agent-skills.git cursor`.
+
+### Opção 2 — clonando o repositório
+
+```powershell
+git clone https://github.com/Social-Distribuidora/snk-agent-skills.git
+cd snk-agent-skills
+node scripts/install.mjs C:\caminho\do\meu-projeto cursor
+```
+
+Ferramentas aceitas (nas duas opções): `claude`, `codex`, `antigravity`, `gemini`, `cursor`, `intellij`, `all`.
 
 O instalador:
 - copia as skills para a pasta certa de cada ferramenta, **sem apagar outras skills** que o projeto já tenha;
@@ -133,6 +148,10 @@ Nunca edite à mão `.agents/`, `.gemini/`, `.cursor/`, `.junie/`, `AGENTS.md` o
 ## Atualizando um projeto
 
 ```powershell
+# via npx (na pasta do projeto)
+npx --yes github:Social-Distribuidora/snk-agent-skills#main <ferramentas>
+
+# ou, se você clonou o repositório
 cd snk-agent-skills
 git pull
 node scripts/install.mjs C:\caminho\do\meu-projeto <ferramentas>

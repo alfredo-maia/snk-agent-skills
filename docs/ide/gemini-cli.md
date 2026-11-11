@@ -18,11 +18,14 @@ gemini --version
 
 ## 2. Instalar as skills no projeto
 
-No terminal, dentro da pasta `snk-agent-skills`:
+No terminal, **na pasta do projeto**:
 
 ```powershell
-node scripts/install.mjs C:\caminho\do\meu-projeto gemini
+cd C:\caminho\do\meu-projeto
+npx github:Social-Distribuidora/snk-agent-skills gemini
 ```
+
+Ou, com o repositório clonado: `node scripts/install.mjs C:\caminho\do\meu-projeto gemini` (ver [README](../../README.md#início-rápido)).
 
 ## 3. Abrir
 

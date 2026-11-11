@@ -1,0 +1,34 @@
+{
+  "name": "snk-agent-skills",
+  "version": "1.0.0",
+  "description": "Skills e agentes de IA do ecossistema Sankhya para Claude Code, Codex, Antigravity, Gemini CLI, Cursor e IntelliJ (Junie)",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "snk-agent-skills": "scripts/install.mjs"
+  },
+  "files": [
+    ".claude/CLAUDE.md",
+    ".claude/agents",
+    ".claude/commands",
+    ".claude/skills",
+    ".agents/skills",
+    ".gemini",
+    ".cursor",
+    ".junie",
+    "AGENTS.md",
+    "GEMINI.md",
+    "scripts/install.mjs"
+  ],
+  "scripts": {
+    "sync": "node scripts/sync-agents.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Social-Distribuidora/snk-agent-skills.git"
+  },
+  "license": "MIT"
+}

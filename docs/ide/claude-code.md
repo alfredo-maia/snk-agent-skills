@@ -15,11 +15,14 @@ Ou instale a extensão **Claude Code** no VS Code / Cursor, ou o plugin **Claude
 
 ## 2. Instalar as skills no projeto
 
-No terminal, dentro da pasta `snk-agent-skills`:
+No terminal, **na pasta do projeto**:
 
 ```powershell
-node scripts/install.mjs C:\caminho\do\meu-projeto claude
+cd C:\caminho\do\meu-projeto
+npx github:Social-Distribuidora/snk-agent-skills claude
 ```
+
+Ou, com o repositório clonado: `node scripts/install.mjs C:\caminho\do\meu-projeto claude` (ver [README](../../README.md#início-rápido)).
 
 Isso cria no projeto:
 

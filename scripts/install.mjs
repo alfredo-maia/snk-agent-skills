@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Instala as skills/agentes Sankhya em um projeto, para uma ou mais ferramentas de IA.
 //
-// Uso: node scripts/install.mjs <pasta-do-projeto> <ferramenta...> [--force]
+// Uso: node scripts/install.mjs [pasta-do-projeto] <ferramenta...> [--force]
+//      npx github:Social-Distribuidora/snk-agent-skills <ferramenta...> [--force]
 //   ferramentas: claude, codex, antigravity, gemini, cursor, intellij (Junie), all
+//   Sem pasta, instala no diretório atual.
 //
 // Pastas de skills são substituídas skill a skill (outras skills do projeto são preservadas).
 // Arquivos de instrução (AGENTS.md, GEMINI.md, CLAUDE.md...) que já existirem no projeto e não
@@ -25,12 +27,28 @@ const TOOLS = {
   intellij: { dirs: ['.junie/skills'], files: ['.junie/AGENTS.md'] },
 };
 
-const args = process.argv.slice(2);
-const force = args.includes('--force');
-const [dest, ...requested] = args.filter((a) => a !== '--force');
+const USAGE = `Uso: npx github:Social-Distribuidora/snk-agent-skills [pasta-do-projeto] <ferramenta...> [--force]
 
-if (!dest || requested.length === 0) {
-  console.error('Uso: node scripts/install.mjs <pasta-do-projeto> <claude|codex|antigravity|gemini|cursor|intellij|all...> [--force]');
+Ferramentas: claude, codex, antigravity, gemini, cursor, intellij, all
+Sem pasta, instala no diretório atual.
+
+Exemplos:
+  npx github:Social-Distribuidora/snk-agent-skills cursor
+  npx github:Social-Distribuidora/snk-agent-skills codex intellij
+  npx github:Social-Distribuidora/snk-agent-skills C:\\projetos\\meu-projeto all`;
+
+const args = process.argv.slice(2);
+if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
+  console.log(USAGE);
+  process.exit(args.length === 0 ? 1 : 0);
+}
+const force = args.includes('--force');
+const positional = args.filter((a) => a !== '--force');
+const isTool = (a) => a === 'all' || a in TOOLS;
+const [dest, ...requested] = isTool(positional[0]) ? ['.', ...positional] : positional;
+
+if (requested.length === 0) {
+  console.error(USAGE);
   process.exit(1);
 }
 const destAbs = path.resolve(dest);
