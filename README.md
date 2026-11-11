@@ -64,7 +64,9 @@ npx github:Social-Distribuidora/snk-agent-skills all
 
 Para instalar em outra pasta sem entrar nela: `npx github:Social-Distribuidora/snk-agent-skills C:\caminho\do\projeto cursor`.
 
-Para atualizar, basta rodar o mesmo comando de novo. Se o npx usar uma versão antiga em cache, force a mais recente com `npx --yes github:Social-Distribuidora/snk-agent-skills#main cursor`.
+Para atualizar, basta rodar o mesmo comando de novo: o npx sempre busca a versão mais recente da branch `main`.
+
+Na primeira execução o npx pergunta `Need to install the following packages… Ok to proceed? (y)` — responda `y`, ou adicione `--yes` antes de `github:` para pular a pergunta (útil em scripts).
 
 > **Erro de permissão / "repository not found"?** O npx baixa o repositório com as suas credenciais do Git. Confira se você tem acesso à organização e se o Git está autenticado no GitHub (`gh auth login` ou um `git clone` do repositório funcionando). Se a sua máquina usa só HTTPS, use: `npx git+https://github.com/Social-Distribuidora/snk-agent-skills.git cursor`.
 
@@ -148,13 +150,13 @@ Nunca edite à mão `.agents/`, `.gemini/`, `.cursor/`, `.junie/`, `AGENTS.md` o
 ## Atualizando um projeto
 
 ```powershell
-# via npx (na pasta do projeto)
-npx --yes github:Social-Distribuidora/snk-agent-skills#main <ferramentas>
+# via npx (na pasta do projeto) — troque "cursor" pela(s) sua(s) ferramenta(s)
+npx github:Social-Distribuidora/snk-agent-skills cursor
 
 # ou, se você clonou o repositório
 cd snk-agent-skills
 git pull
-node scripts/install.mjs C:\caminho\do\meu-projeto <ferramentas>
+node scripts/install.mjs C:\caminho\do\meu-projeto cursor
 ```
 
 ## Regras de segurança
