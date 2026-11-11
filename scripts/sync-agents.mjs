@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Converte skills, agentes e comandos do Claude Code (.claude/) para Gemini CLI, Cursor e Codex.
+// Converte skills, agentes e comandos do Claude Code (.claude/) para Codex/Antigravity, Gemini CLI, Cursor e Junie.
 // Fonte única de verdade: .claude/. Tudo que este script gera é sobrescrito a cada execução.
 //
 // Uso: node scripts/sync-agents.mjs
 //
 // Saídas:
-//   Codex  -> AGENTS.md (raiz) + .agents/skills/<skill>/SKILL.md
-//   Gemini -> GEMINI.md (raiz) + .gemini/skills/ + .gemini/agents/ + .gemini/commands/*.toml
-//   Cursor -> .cursor/rules/sankhya-orquestracao.mdc + .cursor/skills/ + .cursor/agents/ + .cursor/commands/
+//   Codex / Antigravity -> AGENTS.md (raiz) + .agents/skills/<skill>/SKILL.md
+//   Gemini              -> GEMINI.md (raiz) + .gemini/skills/ + .gemini/agents/ + .gemini/commands/*.toml
+//   Cursor              -> .cursor/rules/sankhya-orquestracao.mdc + .cursor/skills/ + .cursor/agents/ + .cursor/commands/
+//   Junie (IntelliJ)    -> .junie/AGENTS.md + .junie/skills/
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,6 +24,7 @@ const TARGETS = {
   codex: { skillsDir: '.agents/skills' },
   gemini: { skillsDir: '.gemini/skills', agentsDir: '.gemini/agents', commandsDir: '.gemini/commands' },
   cursor: { skillsDir: '.cursor/skills', agentsDir: '.cursor/agents', commandsDir: '.cursor/commands' },
+  junie: { skillsDir: '.junie/skills' },
 };
 
 const HEADER_NOTE = '<!-- GERADO AUTOMATICAMENTE por scripts/sync-agents.mjs a partir de .claude/ — não edite aqui. -->';
@@ -191,6 +193,7 @@ function orchestration(target) {
   const viaAgent = {
     codex: `leia primeiro a skill guarda-chuva \`${dir}/sankhya-agent/SKILL.md\``,
     gemini: `delegue ao subagente \`sankhya-agent\` (\`.gemini/agents/sankhya-agent.md\`) quando subagentes estiverem habilitados; caso contrário, ative a skill \`sankhya-agent\` (\`${dir}/sankhya-agent/SKILL.md\`)`,
+    junie: `leia primeiro a skill guarda-chuva \`${dir}/sankhya-agent/SKILL.md\``,
     cursor: `delegue ao subagente \`sankhya-agent\` (\`.cursor/agents/sankhya-agent.md\`) ou carregue a skill \`sankhya-agent\` (\`${dir}/sankhya-agent/SKILL.md\`)`,
   }[target];
   return `# ☔ Diretrizes de Orquestração do Ecossistema Sankhya
@@ -210,6 +213,7 @@ Quando o projeto contiver o código-fonte do Sankhya (ex.: \`apis/\`, \`sankhya-
 function buildRootFiles() {
   write('AGENTS.md', `${HEADER_NOTE}\n\n${orchestration('codex')}`);
   write('GEMINI.md', `${HEADER_NOTE}\n\n${orchestration('gemini')}`);
+  write('.junie/AGENTS.md', `${HEADER_NOTE}\n\n${orchestration('junie')}`);
   write('.cursor/rules/sankhya-orquestracao.mdc', [
     '---',
     'description: Orquestração do ecossistema Sankhya via sankhya-agent',
@@ -234,4 +238,4 @@ buildRootFiles();
 console.log(`Skills: ${skills.map((s) => s.name).join(', ')} (+ sankhya-agent como skill)`);
 console.log(`Agentes: ${agents.map((a) => a.name).join(', ')}`);
 console.log(`Comandos: ${commands.map((c) => c.name).join(', ')}`);
-console.log('Gerado: AGENTS.md, GEMINI.md, .agents/, .gemini/, .cursor/');
+console.log('Gerado: AGENTS.md, GEMINI.md, .agents/, .gemini/, .cursor/, .junie/');

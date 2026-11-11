@@ -1,46 +1,145 @@
 # snk-agent-skills
 
-Skills, agentes e comandos de IA para o ecossistema **Sankhya (SankhyaOm / Sankhya-W)**, em um formato só e convertidos para **Claude Code, Codex, Gemini CLI e Cursor**.
+Base centralizada de **skills e agentes de IA para o ecossistema Sankhya (SankhyaOm / Sankhya-W)** da Social Distribuidora.
 
-## Estrutura
+As mesmas instruções (como escrever um listener, montar uma chamada no API Gateway, revisar um código Java Sankhya, documentar um guia de produção etc.) ficam disponíveis em qualquer ferramenta de IA usada pelo time: **Claude Code, Codex, Antigravity, Gemini CLI, Cursor e IntelliJ (Junie)**.
 
-| Pasta / arquivo | Ferramenta | Conteúdo |
-|---|---|---|
-| `.claude/` | Claude Code | **Fonte única de verdade**: `skills/`, `agents/`, `commands/`, `CLAUDE.md` |
-| `AGENTS.md` + `.agents/skills/` | Codex (o Cursor também lê o `AGENTS.md`) | Gerado |
-| `GEMINI.md` + `.gemini/` | Gemini CLI | Gerado: `skills/`, `agents/`, `commands/*.toml` |
-| `.cursor/` | Cursor | Gerado: `rules/`, `skills/`, `agents/`, `commands/` |
-| `scripts/sync-agents.mjs` | — | Conversor `.claude/` → demais ferramentas |
+> Este repositório contém **apenas** as skills. Nenhum código-fonte do Sankhya é versionado aqui.
 
-### Skills
+---
 
-| Skill | Domínio |
+## Sumário
+
+- [O que é uma skill](#o-que-é-uma-skill)
+- [Skills disponíveis](#skills-disponíveis)
+- [Início rápido](#início-rápido)
+- [Passo a passo por ferramenta](#passo-a-passo-por-ferramenta)
+- [Como cada ferramenta lê os arquivos](#como-cada-ferramenta-lê-os-arquivos)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Como contribuir (editar ou criar skills)](#como-contribuir-editar-ou-criar-skills)
+- [Atualizando um projeto](#atualizando-um-projeto)
+- [Regras de segurança](#regras-de-segurança)
+
+---
+
+## O que é uma skill
+
+Uma skill é uma pasta com um arquivo `SKILL.md` (instruções + descrição de quando usar) e, opcionalmente, uma pasta `references/` com material de apoio. A IA lê só a **descrição** de cada skill o tempo todo e carrega o conteúdo completo **apenas quando a tarefa pede** — por isso dá para ter muitas skills sem pesar o contexto.
+
+O formato é o padrão aberto **Agent Skills**, suportado por todas as ferramentas acima. O que muda entre elas é só **a pasta** onde a skill precisa estar.
+
+Por cima das skills existe o **`sankhya-agent`**, o agente guarda-chuva: toda tarefa Sankhya passa por ele, que identifica o domínio e carrega a skill especializada certa.
+
+## Skills disponíveis
+
+| Skill | Use quando… |
 |---|---|
-| `sankhya-agent` | Guarda-chuva / roteador: escolhe a skill especializada |
-| `sankhya-backend` | Java no servidor: Jape, JapeWrapper, NativeSql, listeners, botões de ação |
-| `sankhya-add-on` | Add-on Studio (Gradle, `@ActionButton`, `@BusinessRule`, `@Job`…) |
-| `sankhya-api-gateway` | Integração externa via API Gateway (OAuth2, X-Token) |
-| `sankhya-data-dictionary` | Dicionário de Dados (TDDTAB, TDDCAM, TRDCON…) |
-| `sankhya-objetos-banco` | dbscript `.xsql` (Oracle + SQL Server) |
-| `sankhya-relatorios-ireport` | Relatórios formatados (iReport / JasperReports) |
-| `sankhya-dashboards` | Dashboards / gadgets do core (Dashboard Jiva) |
-| `revisao-fonte-snk` | Code review Java/SQL/JSP Sankhya |
-| `wildfly-snk-management` | WildFly: deploy, módulos, troubleshooting, JFR/JMC |
-| `guia-producao-doc` | Documentação de guia de produção |
+| `sankhya-agent` | Ponto de entrada de qualquer tarefa Sankhya — roteia para as demais |
+| `sankhya-backend` | Código Java no servidor: Jape, JapeWrapper, NativeSql, listeners, botões de ação, ações agendadas |
+| `sankhya-add-on` | Add-on Studio (Gradle, `@ActionButton`, `@BusinessRule`, `@Listener`, `@Job`, `@Service`) |
+| `sankhya-api-gateway` | Integração de sistemas externos via API Gateway (OAuth2, X-Token, códigos de erro) |
+| `sankhya-data-dictionary` | Dicionário de Dados (TDDTAB, TDDCAM, TDDOPC, TRDCON…), propriedades de campo, campos calculados |
+| `sankhya-objetos-banco` | Scripts dbscript `.xsql` — tabelas, triggers, procedures em Oracle + SQL Server |
+| `sankhya-relatorios-ireport` | Relatórios formatados `.jrxml` (iReport / JasperReports) |
+| `sankhya-dashboards` | Dashboards / gadgets nativos do core (Dashboard Jiva) |
+| `revisao-fonte-snk` | Code review de Java / SQL / JSP Sankhya |
+| `wildfly-snk-management` | WildFly: deploy que não sobe, `.failed`, `jboss-deployment-structure.xml`, JFR/JMC |
+| `guia-producao-doc` | Gerar o `guia_producao.md` de uma rotina/módulo |
 
-## Como usar em um projeto
+## Início rápido
 
-Copie para a raiz do projeto Sankhya as pastas da ferramenta que você usa:
+Pré-requisitos: **Git** e **Node.js 18+** (`node -v` para conferir).
 
-- **Claude Code:** `.claude/`
-- **Codex:** `AGENTS.md` + `.agents/`
-- **Gemini CLI:** `GEMINI.md` + `.gemini/` (os subagentes exigem `experimental.enableAgents`; sem isso, vale a skill `sankhya-agent`)
-- **Cursor:** `.cursor/`
+```powershell
+# 1. Clone este repositório (uma vez só)
+git clone https://github.com/Social-Distribuidora/snk-agent-skills.git
+cd snk-agent-skills
 
-## Como editar
+# 2. Instale no seu projeto Sankhya, escolhendo a(s) ferramenta(s) que você usa
+node scripts/install.mjs C:\caminho\do\meu-projeto cursor
+node scripts/install.mjs C:\caminho\do\meu-projeto codex intellij
+node scripts/install.mjs C:\caminho\do\meu-projeto all
+```
 
-1. Edite **somente** em `.claude/` (skills, agentes, comandos).
-2. Rode `node scripts/sync-agents.mjs` para regenerar Codex, Gemini e Cursor.
-3. Faça commit da fonte e dos arquivos gerados juntos.
+Ferramentas aceitas: `claude`, `codex`, `antigravity`, `gemini`, `cursor`, `intellij`, `all`.
 
-O `skill-creator` (de `anthropics/skills`) não vem versionado: ele está declarado em `skills-lock.json` e é instalado com o CLI `skills`.
+O instalador:
+- copia as skills para a pasta certa de cada ferramenta, **sem apagar outras skills** que o projeto já tenha;
+- **não sobrescreve** um `AGENTS.md` / `GEMINI.md` / `CLAUDE.md` que já seja do projeto — ele avisa, e você mescla manualmente (ou usa `--force`).
+
+Depois de instalar, faça commit das pastas no repositório do projeto para que todo o time receba as skills.
+
+## Passo a passo por ferramenta
+
+| Ferramenta | Guia |
+|---|---|
+| Google Antigravity | [docs/ide/antigravity.md](docs/ide/antigravity.md) |
+| Cursor | [docs/ide/cursor.md](docs/ide/cursor.md) |
+| IntelliJ IDEA (Junie e outros agentes) | [docs/ide/intellij.md](docs/ide/intellij.md) |
+| OpenAI Codex (o que é e como usar) | [docs/ide/codex.md](docs/ide/codex.md) |
+| Claude Code | [docs/ide/claude-code.md](docs/ide/claude-code.md) |
+| Gemini CLI | [docs/ide/gemini-cli.md](docs/ide/gemini-cli.md) |
+
+## Como cada ferramenta lê os arquivos
+
+| Ferramenta | Instruções sempre ativas | Skills | Agentes | Comandos |
+|---|---|---|---|---|
+| Claude Code | `.claude/CLAUDE.md` | `.claude/skills/` | `.claude/agents/` | `.claude/commands/` |
+| Codex | `AGENTS.md` | `.agents/skills/` | — (usa a skill `sankhya-agent`) | — |
+| Antigravity | `AGENTS.md` | `.agents/skills/` | — (usa a skill `sankhya-agent`) | — |
+| Gemini CLI | `GEMINI.md` | `.gemini/skills/` | `.gemini/agents/` (experimental) | `.gemini/commands/*.toml` |
+| Cursor | `.cursor/rules/sankhya-orquestracao.mdc` | `.cursor/skills/` | `.cursor/agents/` | `.cursor/commands/` |
+| IntelliJ (Junie) | `.junie/AGENTS.md` | `.junie/skills/` | — (usa a skill `sankhya-agent`) | — |
+
+Codex e Antigravity compartilham os mesmos arquivos (`AGENTS.md` + `.agents/skills/`).
+
+## Estrutura do repositório
+
+```
+snk-agent-skills/
+├── .claude/                  ← FONTE ÚNICA: edite somente aqui
+│   ├── CLAUDE.md             regras de orquestração
+│   ├── agents/               sankhya-agent, guia-producao-doc
+│   ├── commands/             guia-producao-doc
+│   └── skills/<skill>/       SKILL.md + references/
+├── AGENTS.md  .agents/       ← gerado (Codex / Antigravity)
+├── GEMINI.md  .gemini/       ← gerado (Gemini CLI)
+├── .cursor/                  ← gerado (Cursor)
+├── .junie/                   ← gerado (IntelliJ / Junie)
+├── scripts/
+│   ├── sync-agents.mjs       converte .claude/ → demais ferramentas
+│   └── install.mjs           instala em um projeto
+└── docs/ide/                 passo a passo por ferramenta
+```
+
+## Como contribuir (editar ou criar skills)
+
+1. Crie uma branch: `git checkout -b skill/minha-alteracao`.
+2. Edite **somente em `.claude/`**:
+   - skill existente → `.claude/skills/<skill>/SKILL.md` ou `references/*.md`;
+   - skill nova → crie `.claude/skills/<nova-skill>/SKILL.md` com o cabeçalho:
+     ```markdown
+     ---
+     name: nova-skill
+     description: O que ela faz e QUANDO usar (é isso que a IA lê para decidir se carrega a skill).
+     ---
+     ```
+     e adicione a skill ao mapa em `.claude/agents/sankhya-agent.md` para o roteador conhecê-la.
+3. Regenere as demais ferramentas: `node scripts/sync-agents.mjs`.
+4. Faça commit de **tudo** (fonte + gerados) e abra um Pull Request.
+
+Nunca edite à mão `.agents/`, `.gemini/`, `.cursor/`, `.junie/`, `AGENTS.md` ou `GEMINI.md` — são sobrescritos na próxima sincronização.
+
+## Atualizando um projeto
+
+```powershell
+cd snk-agent-skills
+git pull
+node scripts/install.mjs C:\caminho\do\meu-projeto <ferramentas>
+```
+
+## Regras de segurança
+
+- **Nunca** coloque credenciais, tokens, senhas, `client_secret` ou dados de clientes em skills — elas são lidas por ferramentas de IA de terceiros. Exemplos de anti-padrão devem usar placeholders (`<TOKEN_REAL>`).
+- O repositório é **privado** da organização; não o torne público.
+- Skills descrevem padrões; o comportamento real sempre deve ser confirmado no código-fonte do Sankhya do projeto.
