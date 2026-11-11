@@ -1,0 +1,26 @@
+---
+description: Orquestração do ecossistema Sankhya via sankhya-agent
+alwaysApply: true
+---
+<!-- GERADO AUTOMATICAMENTE por scripts/sync-agents.mjs a partir de .claude/ — não edite aqui. -->
+
+# ☔ Diretrizes de Orquestração do Ecossistema Sankhya
+
+## 📌 Orquestração Automática por Guarda-Chuva (`sankhya-agent`)
+- **Ativação obrigatória e automática, sem exceção:** para qualquer solicitação, dúvida ou tarefa relacionada ao ecossistema **SankhyaOm / Sankhya-W** (desenvolvimento Java, SQL, Add-on Studio, API Gateway, Dicionário de Dados, Administração WildFly, Code Review ou Documentação), delegue ao subagente `sankhya-agent` (`.cursor/agents/sankhya-agent.md`) ou carregue a skill `sankhya-agent` (`.cursor/skills/sankhya-agent/SKILL.md`) — **independentemente de o usuário pedir explicitamente**. Não pergunte se deve usá-lo nem espere confirmação.
+- O `sankhya-agent` identifica o domínio e carrega a skill especializada correspondente (lendo o `SKILL.md` dela e as `references/` indicadas) antes de responder ou escrever código.
+
+## 📂 Skills disponíveis
+- `guia-producao-doc` — `.cursor/skills/guia-producao-doc/SKILL.md`
+- `revisao-fonte-snk` — `.cursor/skills/revisao-fonte-snk/SKILL.md`
+- `sankhya-add-on` — `.cursor/skills/sankhya-add-on/SKILL.md`
+- `sankhya-api-gateway` — `.cursor/skills/sankhya-api-gateway/SKILL.md`
+- `sankhya-backend` — `.cursor/skills/sankhya-backend/SKILL.md`
+- `sankhya-dashboards` — `.cursor/skills/sankhya-dashboards/SKILL.md`
+- `sankhya-data-dictionary` — `.cursor/skills/sankhya-data-dictionary/SKILL.md`
+- `sankhya-objetos-banco` — `.cursor/skills/sankhya-objetos-banco/SKILL.md`
+- `sankhya-relatorios-ireport` — `.cursor/skills/sankhya-relatorios-ireport/SKILL.md`
+- `wildfly-snk-management` — `.cursor/skills/wildfly-snk-management/SKILL.md`
+
+## 📘 Contexto do repositório
+Quando o projeto contiver o código-fonte do Sankhya (ex.: `apis/`, `sankhya-js/`, `sankhyaw/`, ou um `CONTEXT.md` na raiz), ele é a fonte de verdade — extraia o comportamento real do código, não de memória.
