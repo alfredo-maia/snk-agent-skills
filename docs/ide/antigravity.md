@@ -26,7 +26,7 @@ meu-projeto/
 └── .agents/skills/    as 11 skills
 ```
 
-> Se o projeto já tinha um `AGENTS.md` próprio, o instalador não o sobrescreve: copie a seção "Diretrizes de Orquestração" do `AGENTS.md` deste repositório para o do projeto.
+> Se o projeto já tinha um `AGENTS.md` próprio, ele é preservado: as regras são adicionadas ao final, num bloco delimitado. Veja [o instalador é seguro para o seu projeto](../../README.md#o-instalador-é-seguro-para-o-seu-projeto).
 
 ## 3. Abrir o projeto
 

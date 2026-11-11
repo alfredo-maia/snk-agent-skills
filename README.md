@@ -80,11 +80,34 @@ node scripts/install.mjs C:\caminho\do\meu-projeto cursor
 
 Ferramentas aceitas (nas duas opções): `claude`, `codex`, `antigravity`, `gemini`, `cursor`, `intellij`, `all`.
 
-O instalador:
-- copia as skills para a pasta certa de cada ferramenta, **sem apagar outras skills** que o projeto já tenha;
-- **não sobrescreve** um `AGENTS.md` / `GEMINI.md` / `CLAUDE.md` que já seja do projeto — ele avisa, e você mescla manualmente (ou usa `--force`).
+### O instalador é seguro para o seu projeto
 
-Depois de instalar, faça commit das pastas no repositório do projeto para que todo o time receba as skills.
+| Situação no projeto | O que o instalador faz |
+|---|---|
+| Arquivo não existe | Cria |
+| Arquivo instalado antes e **não alterado** | Atualiza para a versão nova |
+| Arquivo instalado antes e **alterado por você** | **Não toca.** A skill inteira é pulada e listada como conflito |
+| Arquivo/skill **seu**, com o mesmo nome de uma skill daqui | **Não toca.** Listado como conflito |
+| Outras skills, agentes e regras suas | Nunca são lidos nem alterados |
+| `AGENTS.md`, `GEMINI.md`, `.claude/CLAUDE.md`, `.junie/AGENTS.md` já existentes | **Seu conteúdo é preservado.** As regras entram ao final, num bloco entre `<!-- snk-agent-skills:inicio -->` e `<!-- snk-agent-skills:fim -->`; nas atualizações só esse bloco muda |
+| Arquivo que saiu do pacote numa versão nova | Removido só se estiver intacto; se você editou, é mantido |
+| Link simbólico no caminho | Nunca é seguido (nem com `--force`) |
+
+Para saber o que é dele, o instalador grava `.snk-agent-skills/manifest.json` no projeto, com a impressão digital (hash) de cada arquivo instalado. **Faça commit desse arquivo** junto com as skills: é ele que permite ao time atualizar com segurança.
+
+Opções:
+
+```powershell
+npx github:Social-Distribuidora/snk-agent-skills cursor --dry-run    # só mostra o que faria, não altera nada
+npx github:Social-Distribuidora/snk-agent-skills cursor --force      # sobrescreve conflitos, guardando o original em .snk-agent-skills/backups/
+npx github:Social-Distribuidora/snk-agent-skills --uninstall         # remove só o que instalou e não foi alterado, e os blocos de regras
+```
+
+Recomendação: na primeira instalação em um projeto que já tem configurações de IA, rode antes com `--dry-run`.
+
+Se houver conflitos, o comando termina com código `2` e lista cada arquivo e o motivo. Resolva renomeando/movendo o arquivo, ou use `--force` (o original fica em `.snk-agent-skills/backups/<data>/`, pasta já ignorada pelo git).
+
+Depois de instalar, faça commit das pastas e do `.snk-agent-skills/manifest.json` no repositório do projeto para que todo o time receba as skills.
 
 ## Passo a passo por ferramenta
 
