@@ -19,7 +19,7 @@ No terminal, **na pasta do projeto**:
 
 ```powershell
 cd C:\caminho\do\meu-projeto
-npx github:Social-Distribuidora/snk-agent-skills claude
+npx github:alfredo-maia/snk-agent-skills claude
 ```
 
 Ou, com o repositório clonado: `node scripts/install.mjs C:\caminho\do\meu-projeto claude` (ver [README](../../README.md#início-rápido)).

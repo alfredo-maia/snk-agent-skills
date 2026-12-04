@@ -22,7 +22,7 @@ No terminal, **na pasta do projeto**:
 
 ```powershell
 cd C:\caminho\do\meu-projeto
-npx github:Social-Distribuidora/snk-agent-skills gemini
+npx github:alfredo-maia/snk-agent-skills gemini
 ```
 
 Ou, com o repositório clonado: `node scripts/install.mjs C:\caminho\do\meu-projeto gemini` (ver [README](../../README.md#início-rápido)).

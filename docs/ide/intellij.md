@@ -22,7 +22,7 @@ No terminal, **na pasta do projeto**:
 
 ```powershell
 cd C:\caminho\do\meu-projeto
-npx github:Social-Distribuidora/snk-agent-skills intellij
+npx github:alfredo-maia/snk-agent-skills intellij
 ```
 
 Ou, com o repositório clonado: `node scripts/install.mjs C:\caminho\do\meu-projeto intellij` (ver [README](../../README.md#início-rápido)).
@@ -63,9 +63,9 @@ Esses agentes funcionam no IntelliJ pelo **terminal integrado** (`Alt+F12`) ou, 
 
 1. Instale no projeto os arquivos da ferramenta escolhida:
    ```powershell
-   npx github:Social-Distribuidora/snk-agent-skills claude # Claude Code
-   npx github:Social-Distribuidora/snk-agent-skills codex  # Codex
-   npx github:Social-Distribuidora/snk-agent-skills gemini # Gemini CLI
+   npx github:alfredo-maia/snk-agent-skills claude # Claude Code
+   npx github:alfredo-maia/snk-agent-skills codex  # Codex
+   npx github:alfredo-maia/snk-agent-skills gemini # Gemini CLI
    ```
 2. Siga o guia da ferramenta: [Claude Code](claude-code.md) · [Codex](codex.md) · [Gemini CLI](gemini-cli.md).
 3. Abra o terminal do IntelliJ **na raiz do projeto** e rode `claude`, `codex` ou `gemini`.

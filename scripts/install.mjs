@@ -2,7 +2,7 @@
 // Instala as skills/agentes Sankhya em um projeto, para uma ou mais ferramentas de IA, sem
 // sobrescrever nada que seja do projeto.
 //
-// Uso: npx github:Social-Distribuidora/snk-agent-skills [pasta] <ferramenta...> [opções]
+// Uso: npx github:alfredo-maia/snk-agent-skills [pasta] <ferramenta...> [opções]
 //      node scripts/install.mjs [pasta] <ferramenta...> [opções]
 //
 // Garantias:
@@ -40,7 +40,7 @@ const TOOLS = {
   intellij: { dirs: ['.junie/skills'], blocks: ['.junie/AGENTS.md'] },
 };
 
-const USAGE = `Uso: npx github:Social-Distribuidora/snk-agent-skills [pasta-do-projeto] <ferramenta...> [opções]
+const USAGE = `Uso: npx github:alfredo-maia/snk-agent-skills [pasta-do-projeto] <ferramenta...> [opções]
 
 Ferramentas: claude, codex, antigravity, gemini, cursor, intellij, all
 Sem pasta, instala no diretório atual.
@@ -52,9 +52,9 @@ Opções:
   --help        esta ajuda
 
 Exemplos:
-  npx github:Social-Distribuidora/snk-agent-skills cursor
-  npx github:Social-Distribuidora/snk-agent-skills codex intellij --dry-run
-  npx github:Social-Distribuidora/snk-agent-skills --uninstall`;
+  npx github:alfredo-maia/snk-agent-skills cursor
+  npx github:alfredo-maia/snk-agent-skills codex intellij --dry-run
+  npx github:alfredo-maia/snk-agent-skills --uninstall`;
 
 // ---------- argumentos ----------
 
