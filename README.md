@@ -48,7 +48,7 @@ Por cima das skills existe o **`sankhya-agent`**, o agente guarda-chuva: toda ta
 
 ## Início rápido
 
-Pré-requisitos: **Git**, **Node.js 18+** (`node -v` para conferir) e **acesso ao repositório alfredo-maia/snk-agent-skills no GitHub** (o repositório é privado).
+Pré-requisitos: **Git** e **Node.js 18+** (`node -v` para conferir).
 
 ### Opção 1 — via `npx` (recomendado, sem clonar nada)
 
@@ -68,7 +68,7 @@ Para atualizar, basta rodar o mesmo comando de novo: o npx sempre busca a versã
 
 Na primeira execução o npx pergunta `Need to install the following packages… Ok to proceed? (y)` — responda `y`, ou adicione `--yes` antes de `github:` para pular a pergunta (útil em scripts).
 
-> **Erro de permissão / "repository not found"?** O npx baixa o repositório com as suas credenciais do Git. Confira se você tem acesso ao repositório e se o Git está autenticado no GitHub (`gh auth login` ou um `git clone` do repositório funcionando). Se a sua máquina usa só HTTPS, use: `npx git+https://github.com/alfredo-maia/snk-agent-skills.git cursor`.
+> **Erro ao baixar pelo npx?** Se a sua máquina usa só HTTPS, use: `npx git+https://github.com/alfredo-maia/snk-agent-skills.git cursor`.
 
 ### Opção 2 — clonando o repositório
 
@@ -185,5 +185,4 @@ node scripts/install.mjs C:\caminho\do\meu-projeto cursor
 ## Regras de segurança
 
 - **Nunca** coloque credenciais, tokens, senhas, `client_secret` ou dados de clientes em skills — elas são lidas por ferramentas de IA de terceiros. Exemplos de anti-padrão devem usar placeholders (`<TOKEN_REAL>`).
-- O repositório é **privado**; não o torne público.
 - Skills descrevem padrões; o comportamento real sempre deve ser confirmado no código-fonte do Sankhya do projeto.
